@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Changement Roller Hockey</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    #timer {
+      font-size: 5em;
+      margin: 30px 0;
+    }
+    button {
+      font-size: 1.5em;
+      margin: 10px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Changement de ligne</h1>
+<div id="timer">1:15</div>
+
+<button onclick="start()">▶️ Start</button>
+<button onclick="stop()">⏸️ Stop</button>
+<button onclick="reset()">🔄 Reset</button>
+
+<audio id="buzzer">
+  <source src="https://actions.google.com/sounds/v1/alarms/buzzer.ogg">
+</audio>
+
+<script>
+  const DURATION = 75; // 1 min 15 s
+  let time = DURATION;
+  let interval = null;
+
+  function updateDisplay() {
+    const min = Math.floor(time / 60);
+    const sec = time % 60;
+    document.getElementById("timer").textContent =
+      `${min}:${sec.toString().padStart(2, "0")}`;
+  }
+
+  function start() {
+    if (interval) return;
+    interval = setInterval(() => {
+      time--;
+      updateDisplay();
+
+      if (time === 0) {
+        document.getElementById("buzzer").play();
+        time = DURATION; // redémarre automatiquement
+      }
+    }, 1000);
+  }
+
+  function stop() {
+    clearInterval(interval);
+    interval = null;
+  }
+
+  function reset() {
+    stop();
+    time = DURATION;
+    updateDisplay();
+  }
+
+  updateDisplay();
+</script>
+
+</body>
+</html>
